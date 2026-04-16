@@ -1,0 +1,46 @@
+<div
+  routerLink="{{ account.id }}"
+  class="bg-surface-container-high hover:bg-surface-bright group relative cursor-pointer overflow-hidden rounded-xl transition-colors"
+>
+  <div class="status-bar bg-secondary"></div>
+  <div class="p-6">
+    <div class="mb-2 flex items-start justify-between">
+      <div>
+        <span class="mb-1 block text-[10px] font-black tracking-widest text-orange-400 uppercase"
+          >{{ account.type }} - Ticket #{{ account.id }}</span
+        >
+        <h3 class="text-xl font-bold">{{ account.name }}</h3>
+      </div>
+      <span
+        class="text-on-surface-variant bg-surface-container rounded px-2 py-1 text-xs font-bold"
+        >{{ account.lastOrderTime }}</span
+      >
+    </div>
+    <!-- <div class="mb-6 space-y-2">
+          <div class="text-on-surface-variant flex items-center text-sm">
+            <span
+              class="material-symbols-outlined mr-2 text-xs"
+              style="font-variation-settings: 'FILL' 1"
+              >fiber_manual_record</span
+            >
+            2x Negroni Clasico
+          </div>
+          <div class="text-on-surface-variant flex items-center text-sm">
+            <span
+              class="material-symbols-outlined mr-2 text-xs"
+              style="font-variation-settings: 'FILL' 1"
+              >fiber_manual_record</span
+            >
+            1x Tabla de Quesos Premium
+          </div>
+        </div> -->
+    <div class="border-outline-variant/15 flex items-end justify-between border-t pt-4">
+      <span class="text-on-surface-variant text-xs font-bold tracking-tighter uppercase"
+        >Total</span
+      >
+      <span class="text-2xl font-black tracking-tighter text-orange-400">{{
+        account.total | currency
+      }}</span>
+    </div>
+  </div>
+</div>

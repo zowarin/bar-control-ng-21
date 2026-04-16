@@ -1,0 +1,20 @@
+<div class="drawer drawer-end">
+  <input #drawerCheckbox
+         [id]="id"
+         type="checkbox"
+         class="drawer-toggle"
+         [checked]="isDrawerOpen()"
+         (change)="onDrawerToggle(drawerCheckbox.checked)"
+  />
+  <div class="drawer-content ">
+    <ng-content select="[drawer-content]" />
+  </div>
+  <div class="drawer-side z-50">
+    <label [for]="id" aria-label="close sidebar" class="drawer-overlay"></label>
+    <div class="menu bg-surface min-h-screen text-on-surface w-2/6 min-w-96 p-4">
+      <ng-content select="[drawer-side]" />
+    </div>
+  </div>
+</div>
+
+

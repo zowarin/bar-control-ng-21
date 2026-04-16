@@ -1,0 +1,31 @@
+@let account = barAccountsService.selectedAccount();
+<div class="flex flex-col gap-4">
+  @if (account) {
+    <app-card-account-summary [account]="account"></app-card-account-summary>
+    <nav class="bg-surface-container-low mb-2 flex rounded-xl p-1">
+      <button
+        routerLink="./summary"
+        routerLinkActive="bg-orange-400/10 text-orange-400"
+        #rlaOpen="routerLinkActive"
+        [class.text-zinc-500]="!rlaOpen.isActive"
+        [class.hover:text-orange-300]="!rlaOpen.isActive"
+        class="flex-1 rounded-full px-4 py-3 text-sm font-bold transition-all"
+      >
+        Resumen
+      </button>
+      <button
+        routerLink="./order"
+        routerLinkActive="bg-orange-400/10 text-orange-400"
+        #rlaClose="routerLinkActive"
+        [class.text-zinc-500]="!rlaClose.isActive"
+        [class.hover:text-orange-300]="!rlaClose.isActive"
+        class="flex-1 rounded-full px-4 py-3 text-sm font-bold transition-all"
+      >
+        Orden
+      </button>
+    </nav>
+  }
+</div>
+<router-outlet></router-outlet>
+
+<!-- <app-drinks-menu></app-drinks-menu> -->

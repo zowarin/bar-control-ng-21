@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Histórico de Cuentas - Bar Manager</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#635200",
+                    "on-secondary": "#455367",
+                    "surface-container": "#1a1a1a",
+                    "on-tertiary-container": "#594a00",
+                    "on-secondary-fixed": "#324053",
+                    "primary-dim": "#ec8c00",
+                    "outline-variant": "#484847",
+                    "tertiary-fixed-dim": "#edc600",
+                    "surface-tint": "#ffac54",
+                    "primary-container": "#ff9800",
+                    "primary": "#ffac54",
+                    "inverse-surface": "#fcf9f8",
+                    "secondary-fixed-dim": "#c7d5ed",
+                    "on-secondary-fixed-variant": "#4e5c71",
+                    "error-container": "#b92902",
+                    "tertiary": "#ffe483",
+                    "on-error": "#450900",
+                    "error": "#ff7351",
+                    "on-primary-fixed-variant": "#563000",
+                    "surface-container-high": "#20201f",
+                    "on-error-container": "#ffd2c8",
+                    "surface-variant": "#262626",
+                    "secondary": "#d5e3fc",
+                    "on-surface-variant": "#adaaaa",
+                    "tertiary-dim": "#edc600",
+                    "on-tertiary-fixed": "#433700",
+                    "on-tertiary-fixed-variant": "#645300",
+                    "surface-container-highest": "#262626",
+                    "surface-bright": "#2c2c2c",
+                    "surface": "#0e0e0e",
+                    "tertiary-fixed": "#fdd400",
+                    "on-background": "#ffffff",
+                    "inverse-primary": "#8c5100",
+                    "on-primary-container": "#4a2800",
+                    "surface-container-lowest": "#000000",
+                    "surface-dim": "#0e0e0e",
+                    "on-primary": "#583100",
+                    "on-surface": "#ffffff",
+                    "background": "#0e0e0e",
+                    "surface-container-low": "#131313",
+                    "on-secondary-container": "#c3d1e9",
+                    "secondary-dim": "#c7d5ed",
+                    "secondary-fixed": "#d5e3fc",
+                    "primary-fixed": "#ff9800",
+                    "on-primary-fixed": "#271300",
+                    "error-dim": "#d53d18",
+                    "secondary-container": "#3a485b",
+                    "inverse-on-surface": "#565555",
+                    "tertiary-container": "#fdd400",
+                    "primary-fixed-dim": "#ec8c00",
+                    "outline": "#767575"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .status-bar { width: 4px; height: 100%; position: absolute; left: 0; top: 0; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-zinc-950/80 backdrop-blur-xl flex items-center justify-between px-6 h-16 w-full">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-orange-400 cursor-pointer active:scale-95 duration-150">arrow_back</span>
+<h1 class="font-sans tracking-tight text-lg font-bold text-on-surface">Histórico de Cuentas</h1>
+</div>
+<div class="text-orange-500 font-black uppercase tracking-widest text-sm">Bar Manager</div>
+</header>
+<main class="pt-20 px-4 max-w-5xl mx-auto">
+<!-- Search and Date Filter -->
+<section class="mb-8 flex flex-col md:flex-row gap-4">
+<div class="flex-1 relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-orange-400 transition-colors">search</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-xl py-4 pl-12 pr-4 text-on-surface focus:ring-1 focus:ring-orange-400 placeholder:text-on-surface-variant" placeholder="Buscar cliente o mesa..." type="text"/>
+</div>
+<div class="bg-surface-container-lowest rounded-xl flex items-center px-4 py-4 md:w-48 cursor-pointer group hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant mr-3 group-hover:text-orange-400">calendar_today</span>
+<span class="text-sm font-medium text-on-surface">Hoy</span>
+</div>
+</section>
+<!-- Segmented Control (Tabs) -->
+<nav class="flex p-1 bg-surface-container-low rounded-xl mb-8">
+<button class="flex-1 py-3 px-4 rounded-full text-sm font-bold transition-all bg-orange-400/10 text-orange-400">
+                Barra
+            </button>
+<button class="flex-1 py-3 px-4 rounded-full text-sm font-bold text-zinc-500 hover:text-orange-300 transition-all">
+                Mesas
+            </button>
+</nav>
+<!-- Section Title -->
+<div class="flex items-baseline justify-between mb-6">
+<h2 class="text-2xl font-extrabold tracking-tight">Ventas en Barra</h2>
+<span class="text-sm text-on-surface-variant font-medium">12 cuentas hoy</span>
+</div>
+<!-- Bento Grid / Cards Container -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Account Card 1 -->
+<div class="relative bg-surface-container-high rounded-xl overflow-hidden hover:bg-surface-bright transition-colors cursor-pointer group">
+<div class="status-bar bg-secondary"></div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="text-[10px] uppercase tracking-widest font-black text-orange-400 mb-1 block">Barra - Ticket #2841</span>
+<h3 class="text-xl font-bold">Ricardo Alarcón</h3>
+</div>
+<span class="text-xs font-bold text-on-surface-variant bg-surface-container px-2 py-1 rounded">22:45</span>
+</div>
+<div class="space-y-2 mb-6">
+<div class="flex items-center text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-xs mr-2" style="font-variation-settings: 'FILL' 1;">fiber_manual_record</span>
+                            2x Negroni Clasico
+                        </div>
+<div class="flex items-center text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-xs mr-2" style="font-variation-settings: 'FILL' 1;">fiber_manual_record</span>
+                            1x Tabla de Quesos Premium
+                        </div>
+</div>
+<div class="flex justify-between items-end pt-4 border-t border-outline-variant/15">
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-tighter">Total Cobrado</span>
+<span class="text-2xl font-black text-orange-400 tracking-tighter">$42.50</span>
+</div>
+</div>
+</div>
+<!-- Account Card 2 -->
+<div class="relative bg-surface-container-high rounded-xl overflow-hidden hover:bg-surface-bright transition-colors cursor-pointer group">
+<div class="status-bar bg-secondary"></div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="text-[10px] uppercase tracking-widest font-black text-orange-400 mb-1 block">Barra - Ticket #2839</span>
+<h3 class="text-xl font-bold">Cliente Frecuente</h3>
+</div>
+<span class="text-xs font-bold text-on-surface-variant bg-surface-container px-2 py-1 rounded">22:15</span>
+</div>
+<div class="space-y-2 mb-6">
+<div class="flex items-center text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-xs mr-2" style="font-variation-settings: 'FILL' 1;">fiber_manual_record</span>
+                            4x Caña Estrella
+                        </div>
+<div class="flex items-center text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-xs mr-2" style="font-variation-settings: 'FILL' 1;">fiber_manual_record</span>
+                            1x Ración Bravas
+                        </div>
+</div>
+<div class="flex justify-between items-end pt-4 border-t border-outline-variant/15">
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-tighter">Total Cobrado</span>
+<span class="text-2xl font-black text-orange-400 tracking-tighter">$28.00</span>
+</div>
+</div>
+</div>
+<!-- Account Card 3 -->
+<div class="relative bg-surface-container-high rounded-xl overflow-hidden hover:bg-surface-bright transition-colors cursor-pointer group">
+<div class="status-bar bg-secondary"></div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="text-[10px] uppercase tracking-widest font-black text-orange-400 mb-1 block">Barra - Ticket #2835</span>
+<h3 class="text-xl font-bold">Elena Martínez</h3>
+</div>
+<span class="text-xs font-bold text-on-surface-variant bg-surface-container px-2 py-1 rounded">21:50</span>
+</div>
+<div class="space-y-2 mb-6">
+<div class="flex items-center text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-xs mr-2" style="font-variation-settings: 'FILL' 1;">fiber_manual_record</span>
+                            1x Espresso Martini
+                        </div>
+<div class="flex items-center text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-xs mr-2" style="font-variation-settings: 'FILL' 1;">fiber_manual_record</span>
+                            1x Tiramisú de la Casa
+                        </div>
+</div>
+<div class="flex justify-between items-end pt-4 border-t border-outline-variant/15">
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-tighter">Total Cobrado</span>
+<span class="text-2xl font-black text-orange-400 tracking-tighter">$19.50</span>
+</div>
+</div>
+</div>
+<!-- Promotion / Utility Card -->
+<div class="bg-primary/5 rounded-xl p-6 border border-primary/10 flex flex-col justify-center items-center text-center space-y-4">
+<div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-orange-400">
+<span class="material-symbols-outlined">analytics</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Resumen de Ventas</h4>
+<p class="text-sm text-on-surface-variant">Has procesado $1,240.00 en la barra hoy.</p>
+</div>
+<button class="text-xs font-bold text-orange-400 uppercase tracking-widest hover:underline">Ver Reporte Detallado</button>
+</div>
+</div>
+<!-- Section 2: Tables (Implicitly reachable via tabs, shown for layout completeness) -->
+<div class="mt-16 mb-6">
+<h2 class="text-2xl font-extrabold tracking-tight opacity-50">Ventas en Mesas (Vista Previa)</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 opacity-40">
+<!-- Table Card 1 -->
+<div class="relative bg-surface-container-high rounded-xl overflow-hidden cursor-not-allowed">
+<div class="status-bar bg-tertiary"></div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="text-[10px] uppercase tracking-widest font-black text-orange-400 mb-1 block">Mesa #12 - Ticket #2842</span>
+<h3 class="text-3xl font-black tracking-tighter italic">MESA 12</h3>
+</div>
+<span class="text-xs font-bold text-on-surface-variant bg-surface-container px-2 py-1 rounded">23:05</span>
+</div>
+<div class="flex justify-between items-end pt-4 border-t border-outline-variant/15">
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-tighter">Total Cobrado</span>
+<span class="text-2xl font-black text-orange-400 tracking-tighter">$115.00</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 pb-safe bg-zinc-950/90 backdrop-blur-2xl z-50 rounded-t-xl shadow-[0_-4px_24px_rgba(255,152,0,0.1)]">
+<a class="flex flex-col items-center justify-center text-zinc-500 p-3 hover:text-orange-300 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 p-3 hover:text-orange-300 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">local_bar</span>
+</a>
+<a class="flex flex-col items-center justify-center text-orange-400 bg-orange-400/10 rounded-xl p-3 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 p-3 hover:text-orange-300 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">settings</span>
+</a>
+</nav>
+<!-- Background Decorative Element -->
+<div class="fixed top-0 right-0 -z-10 w-full h-full pointer-events-none overflow-hidden">
+<div class="absolute -top-1/4 -right-1/4 w-[800px] h-[800px] bg-orange-500/5 blur-[120px] rounded-full"></div>
+<div class="absolute -bottom-1/4 -left-1/4 w-[600px] h-[600px] bg-secondary-container/10 blur-[100px] rounded-full"></div>
+</div>
+</body></html>

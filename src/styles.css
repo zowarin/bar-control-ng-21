@@ -1,3 +1,83 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import 'tailwindcss';
+@plugin "daisyui";
+
+@theme {
+  --color-on-tertiary: #635200;
+  --color-on-secondary: #455367;
+  --color-surface-container: #1a1a1a;
+  --color-on-tertiary-container: #594a00;
+  --color-on-secondary-fixed: #324053;
+  --color-primary-dim: #ec8c00;
+  --color-outline-variant: #484847;
+  --color-tertiary-fixed-dim: #edc600;
+  --color-surface-tint: #ffac54;
+  --color-primary-container: #ff9800;
+  --color-primary: #ffac54;
+  --color-inverse-surface: #fcf9f8;
+  --color-secondary-fixed-dim: #c7d5ed;
+  --color-on-secondary-fixed-variant: #4e5c71;
+  --color-error-container: #b92902;
+  --color-tertiary: #ffe483;
+  --color-on-error: #450900;
+  --color-error: #ff7351;
+  --color-on-primary-fixed-variant: #563000;
+  --color-surface-container-high: #20201f;
+  --color-on-error-container: #ffd2c8;
+  --color-surface-variant: #262626;
+  --color-secondary: #d5e3fc;
+  --color-on-surface-variant: #adaaaa;
+  --color-tertiary-dim: #edc600;
+  --color-on-tertiary-fixed: #433700;
+  --color-on-tertiary-fixed-variant: #645300;
+  --color-surface-container-highest: #262626;
+  --color-surface-bright: #2c2c2c;
+  --color-surface: #0e0e0e;
+  --color-tertiary-fixed: #fdd400;
+  --color-on-background: #ffffff;
+  --color-inverse-primary: #8c5100;
+  --color-on-primary-container: #4a2800;
+  --color-surface-container-lowest: #000000;
+  --color-surface-dim: #0e0e0e;
+  --color-on-primary: #583100;
+  --color-on-surface: #ffffff;
+  --color-background: #0e0e0e;
+  --color-surface-container-low: #131313;
+  --color-on-secondary-container: #c3d1e9;
+  --color-secondary-dim: #c7d5ed;
+  --color-secondary-fixed: #d5e3fc;
+  --color-primary-fixed: #ff9800;
+  --color-on-primary-fixed: #271300;
+  --color-error-dim: #d53d18;
+  --color-secondary-container: #3a485b;
+  --color-inverse-on-surface: #565555;
+  --color-tertiary-container: #fdd400;
+  --color-primary-fixed-dim: #ec8c00;
+  --color-outline: #767575;
+
+  --radius-DEFAULT: 0.125rem;
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.5rem;
+  --radius-full: 0.75rem;
+
+  --font-headline: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    min-height: max(884px, 100dvh);
+  }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+}
+
+@layer utilities {
+  .status-bar { width: 4px; height: 100%; position: absolute; left: 0; top: 0; }
+  .pb-safe { padding-bottom: env(safe-area-inset-bottom); } 
+}

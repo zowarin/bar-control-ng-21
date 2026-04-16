@@ -1,0 +1,16 @@
+@let closeAccounts = barAccountsService.closeAccounts();
+<!-- Section Title -->
+<div class="mb-6 flex items-baseline justify-between">
+  <h2 class="text-2xl font-extrabold tracking-tight">Cuentas Cerradas</h2>
+  <span class="text-on-surface-variant text-sm font-medium"
+    >{{ closeAccounts.length }} cuentas</span
+  >
+</div>
+
+<!-- Bento Grid / Cards Container -->
+<div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+  <!-- Account Card 1 -->
+  @for (account of closeAccounts; track account.id) {
+    <app-card-account-summary [account]="account"></app-card-account-summary>
+  }
+</div>
